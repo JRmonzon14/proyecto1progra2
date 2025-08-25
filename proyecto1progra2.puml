@@ -1,0 +1,42 @@
+@startuml
+package com.olimpiadas.main {
+  class Main
+  class MenuEstadisticas
+}
+
+package com.olimpiadas.modelos {
+  class Atleta
+  class SesionEntrenamiento
+}
+
+package com.olimpiadas.servicios {
+  interface PersistenciaDatos
+  interface Estadistica
+  class GestorJson
+  class CalculadoraEstadistica
+  class FabricaGestores
+}
+
+Atleta "1" -- "*" SesionEntrenamiento : tiene >
+
+PersistenciaDatos <|.. GestorJson
+Estadistica <|.. CalculadoraEstadistica
+
+Main --> Atleta
+Main --> SesionEntrenamiento
+Main --> PersistenciaDatos
+Main --> Estadistica
+Main --> MenuEstadisticas
+
+MenuEstadisticas --> Atleta
+MenuEstadisticas --> Estadistica
+
+GestorJson --> Atleta
+GestorJson --> SesionEntrenamiento
+
+CalculadoraEstadistica --> Atleta
+CalculadoraEstadistica --> SesionEntrenamiento
+
+FabricaGestores ..> PersistenciaDatos : <<crea>>
+
+@enduml
